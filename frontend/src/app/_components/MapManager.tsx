@@ -7,7 +7,7 @@ import { useBreakpoint } from '@/hooks/useBreakpoint';
 import type { Airport, AirportVerbose } from '@/utils/airport';
 
 import { INITIAL_VIEW_STATE, MapViewState } from '@/lib/map-config';
-import { FlyToInterpolator } from 'deck.gl/typed';
+import { FlyToInterpolator } from '@deck.gl/core/typed';
 
 // Child Components
 import AirportMarquee from '@/app/_components/AirportMarquee';

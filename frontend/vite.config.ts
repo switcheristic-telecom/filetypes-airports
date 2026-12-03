@@ -20,7 +20,6 @@ export default defineConfig({
             "@deck.gl/react",
             "@deck.gl/layers",
             "@deck.gl/extensions",
-            "@deck.gl/mesh-layers",
           ],
         },
       },

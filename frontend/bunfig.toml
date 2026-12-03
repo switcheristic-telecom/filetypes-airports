@@ -1,0 +1,4 @@
+[install]
+# Require newly published npm packages to age at least 7 days (604800s)
+# before installation to defend against zero-hour supply chain compromises.
+minimumReleaseAge = 604800

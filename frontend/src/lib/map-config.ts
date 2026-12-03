@@ -1,8 +1,12 @@
-import { AmbientLight, PointLight, LightingEffect } from "@deck.gl/core/typed";
+import {
+  AmbientLight,
+  PointLight,
+  LightingEffect,
+  type TransitionInterpolator,
+  type MapViewState as _MapViewState,
+} from "@deck.gl/core/typed";
 
-import type { TransitionInterpolator } from "deck.gl/typed";
 import easingsFunctions from "@/utils/easing";
-import type { MapViewState as _MapViewState } from "deck.gl/typed";
 
 export interface MapViewState extends _MapViewState {
   mobileMinZoom?: number;

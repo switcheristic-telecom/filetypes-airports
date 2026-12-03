@@ -2,7 +2,6 @@
 const fs = require('fs');
 const path = require('path');
 const THREE = require('three');
-const GIFEncoder = require('gifencoder');
 const { createCanvas } = require('./lib');
 const PNG = require('pngjs').PNG;
 const sharp = require('sharp');

@@ -14,7 +14,6 @@ import {
   iconLayerFromAirports,
   arcLayerFromAirports,
 } from "@/lib/map-layers";
-import { type ArcLayer } from "deck.gl/typed";
 
 // Airport
 import type { Airport, AirportConcise } from "@/utils/airport";

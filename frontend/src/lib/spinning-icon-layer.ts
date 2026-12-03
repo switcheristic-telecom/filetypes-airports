@@ -1,11 +1,10 @@
+import { IconLayer, type IconLayerProps } from "@deck.gl/layers/typed";
 import {
-  IconLayer,
-  type IconLayerProps,
   project32,
   picking,
   type Accessor,
-} from "deck.gl/typed";
-import { _mergeShaders } from "@deck.gl/core/typed";
+  _mergeShaders,
+} from "@deck.gl/core/typed";
 
 type SpinningIconLayerProps<DataT = unknown> = IconLayerProps<DataT> & {
   getYAngle?: Accessor<DataT, number>;

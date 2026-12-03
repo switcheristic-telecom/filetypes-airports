@@ -1,3 +1,3 @@
 export const env = {
-  MAPTILER_KEY: "V6bS298PGiEicjUFWsPP",
+  MAPTILER_KEY: import.meta.env.VITE_MAPTILER_KEY ?? "",
 };

@@ -4,16 +4,11 @@ import type { Airport } from "@/utils/airport";
 import { TextLayer } from "@deck.gl/layers/typed";
 import { CollisionFilterExtension } from "@deck.gl/extensions/typed";
 
-// Mesh Layer
-import { SimpleMeshLayer } from "@deck.gl/mesh-layers/typed";
-import { CubeGeometry, CylinderGeometry, PlaneGeometry } from "@luma.gl/core";
-// import { Geom } from "@luma.gl/webgl";
-import { SpinningIconLayer } from "./spinning-icon-layer";
-
 // Icon Layer
+import { SpinningIconLayer } from "./spinning-icon-layer";
 import { IconLayer } from "@deck.gl/layers/typed";
 
-import type { PickingInfo } from "deck.gl/typed";
+import type { PickingInfo } from "@deck.gl/core/typed";
 import { MapViewState } from "./map-config";
 
 // Animation helper
@@ -94,96 +89,6 @@ export const textLayerFromAirports = ({
     extensions: [new CollisionFilterExtension()],
   });
   return textLayer;
-};
-
-/***************************
- *******MESH LAYER*******
- ***************************/
-interface MeshLayerFromAirportsArgs extends LayerFromAirportsArgs {
-  texture?: string;
-  timeInMs?: number;
-  viewState?: MapViewState;
-}
-
-export const meshLayerFromAirports = ({
-  airports,
-  texture,
-  timeInMs = 0,
-  viewState,
-  onClick,
-}: MeshLayerFromAirportsArgs) => {
-  if (!airports) {
-    return null;
-  }
-
-  const LOOP_LENGTH = 1800;
-
-  const time = (timeInMs % LOOP_LENGTH) / LOOP_LENGTH;
-
-  const zoom = viewState?.zoom ?? 0;
-
-  const meshLayer = new SimpleMeshLayer({
-    id: "airport-3d-layer",
-    data: airports,
-    pickable: true,
-    texture: "assets/thumbnails/classic/_fallback_classic.png",
-
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call
-    mesh: new PlaneGeometry(),
-
-    sizeScale: 100000,
-    // visible: zoom > 10,
-    visible: true,
-    material: true,
-    getPosition: (d: Airport) => [d.longitude, d.latitude],
-    // getColor: [255, 255, 255],
-    // getPolygonOffset: () => [0, -1],
-    getOrientation: [time * 360, 0, 180],
-
-    getScale: (d: Airport) => {
-      const baseScale = 10;
-      let factor = 1;
-      if (zoom < 10) {
-        factor = 1;
-      } else if (zoom < 11) {
-        const t = unmix(10, 11, zoom);
-        factor = mix(0, 3, t);
-      } else if (zoom < 12.5) {
-        const t = unmix(11, 12.5, zoom);
-        factor = mix(3, 1, t);
-      } else {
-        factor = 1;
-      }
-
-      const scale = baseScale * factor;
-
-      return [1, 1, 1];
-    },
-
-    getTranslation: (d: Airport) => {
-      const baseX = 0;
-      const baseY = 1000;
-      const baseZ = 500;
-
-      let yOffset = 0;
-      if (zoom < 10) {
-        yOffset = 0;
-      } else if (zoom < 11) {
-        const t = unmix(10, 11, zoom);
-        yOffset = mix(0, 1000, t);
-      } else if (zoom < 12.5) {
-        const t = unmix(11, 12.5, zoom);
-        yOffset = mix(1000, -400, t);
-      } else {
-        yOffset = -400;
-      }
-      return [0, 0, 0];
-      // return [d.longitude, d.latitude, 1000];
-      // return [baseX, baseY + yOffset, baseZ];
-    },
-    onClick: onClick,
-  });
-  return meshLayer;
 };
 
 /***************************
