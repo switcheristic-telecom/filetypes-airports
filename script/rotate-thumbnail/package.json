@@ -14,7 +14,7 @@
     "pngjs": "^7.0.0",
     "sharp": "^0.35.0",
     "sharp-apng": "^0.1.5",
-    "three": "^0.175.0"
+    "three": "^0.187.0"
   },
   "overrides": {
     "cross-spawn": ">=7.1.0",
